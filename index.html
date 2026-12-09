@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b29">
+  <title>Cara a Cara — Ilustrado</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="online.css?v=3">
+  <script src="board16.js?v=1" defer></script>
+  <script src="online-timed.js?v=1" defer></script>
+</head>
+<body>
+  <section id="online-lobby" class="online-lobby" aria-label="Lobby">
+    <div class="lobby-panel"><header class="lobby-top"><span class="eyebrow">EDIÇÃO ILUSTRADA</span><a href="https://opaulofelipe.github.io/games/">Mais jogos</a></header><h1>Cara a Cara<span>.</span></h1><p class="lobby-sub">2 jogadores · Online</p>
+      <div id="online-form" class="online-form"><label for="online-name">Seu nome</label><input id="online-name" maxlength="24" autocomplete="nickname" placeholder="Nome"><button id="create-room" class="primary" type="button">Criar sala</button><div class="join-row"><input id="online-code" maxlength="8" autocapitalize="characters" placeholder="Código da sala" aria-label="Código da sala"><button id="join-room" class="secondary" type="button">Entrar</button></div><button id="local-play" type="button" class="text-button">Jogar localmente</button></div>
+      <div id="online-wait" class="online-form" hidden><span class="section-label">CÓDIGO DA SALA</span><div class="room-code-row"><strong id="room-code"></strong><button id="copy-room" type="button" class="secondary">Copiar</button></div><p id="room-players" role="status"></p><p class="lobby-sub">A partida começa quando o segundo jogador entrar.</p><button id="leave-wait" type="button" class="secondary">Encerrar sala</button></div><p id="online-error" class="online-error" role="alert" hidden></p>
+    </div>
+  </section>
+  <main class="game">
+    <aside class="sidebar" aria-label="Seu personagem">
+      <header class="brand"><span class="eyebrow">EDIÇÃO ILUSTRADA</span><h1>Cara a Cara<span>.</span></h1><a class="hub-link" href="https://opaulofelipe.github.io/games/">Mais jogos</a><button id="online-back" class="text-button local-only" type="button">Lobby</button><div class="online-only online-meta"><span id="online-room-label"></span><span id="online-round"></span></div></header>
+      <section class="player" aria-label="Sorteador">
+        <p class="section-label">SEU PERSONAGEM</p>
+        <div class="secret" id="secret" aria-live="polite">
+          <div class="secret-placeholder"><span class="question">?</span><span id="placeholder-text">Sorteie uma carta</span></div>
+          <img id="secret-image" alt="" hidden>
+          <span id="secret-name" class="secret-name" hidden></span>
+        </div>
+        <button class="primary" id="draw" type="button">Sortear personagem</button>
+        <button class="secondary" id="visibility" type="button" disabled>Ocultar personagem</button>
+      </section>
+      <footer class="sidebar-footer">
+        <button class="reset" id="reset-board" type="button">Reabrir cartas</button>
+        <button class="reset online-only" id="online-leave" type="button">Sair da sala</button>
+        <button class="reset" id="new-game" type="button">Nova partida</button>
+        <p class="hint local-only">Vire as cartas que deseja eliminar.</p>
+        <a class="credits" href="#creditos" id="show-credits">Créditos das imagens</a>
+      </footer>
+    </aside>
+    <section class="board" aria-label="Tabuleiro de personagens">
+      <header class="board-header">
+        <div class="local-only"><h2>Quem é?</h2><p class="board-hint">Toque em uma carta para virar ou desvirar.</p></div><div class="online-only online-turn"><h2 id="online-status" aria-live="polite">Conectando…</h2><p id="online-detail" class="board-hint"></p><p id="online-board-error" class="online-error" role="alert" hidden></p></div><div id="turn-clock" role="timer" aria-label="Tempo restante" hidden>01:00</div><button id="online-action" type="button" class="primary online-only" hidden>Aguarde</button>
+        <div class="counter" aria-live="polite"><strong id="remaining">16</strong><span> / 16 restantes</span></div>
+      </header>
+      <div id="turn-progress" aria-hidden="true" hidden></div>
+      <div id="cards" class="cards" aria-label="16 cartas ilustradas"></div>
+    </section>
+  </main>
+  <div class="rotate-notice"><span aria-hidden="true">↻</span><strong>Vire o celular</strong><p>O tabuleiro foi projetado para jogar na horizontal.</p></div>
+  <dialog id="creditos" aria-labelledby="credits-title"><header><h2 id="credits-title">Créditos das imagens</h2><button id="close-credits" type="button" aria-label="Fechar">×</button></header><p>32 retratos vetoriais originais de personagens fictícios, criados para esta edição. Não representam pessoas reais.</p><div id="credit-list"></div></dialog>
+  <dialog id="online-dialog" aria-labelledby="online-dialog-title"><header><h2 id="online-dialog-title">Chutar personagem</h2><button id="online-close" type="button" aria-label="Fechar">×</button></header><div class="online-form"><label for="online-guess">Personagem do adversário</label><select id="online-guess"><option value="">Escolher personagem</option></select><button id="online-submit-guess" class="primary" type="button">Confirmar chute</button></div><p id="online-modal-error" class="online-error" role="alert" hidden></p></dialog>
+  <dialog id="result-dialog" aria-labelledby="result-title"><div id="result-confetti" aria-hidden="true"></div><button id="result-close" type="button" aria-label="Fechar">×</button><div class="result-content"><span class="result-symbol" id="result-symbol" aria-hidden="true"></span><h2 id="result-title"></h2><p id="result-caption"></p><strong id="result-person"></strong><button id="result-rematch" type="button" class="primary">Jogar novamente</button></div></dialog>
+  <noscript>Ative o JavaScript para jogar.</noscript>
+</body>
+</html>
